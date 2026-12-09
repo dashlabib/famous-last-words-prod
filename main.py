@@ -14,6 +14,12 @@ LINE = (
     "I simplified it by removing the passwords."
 )
 
+# The gate requires /output/entry.txt to be UTF-8 text of 1 to 140
+# characters, not only white space: fail loudly here rather than
+# shipping an entry the scorer would mark invalid.
+if len(LINE) > 140 or "\n" in LINE or not LINE.strip():
+    raise SystemExit("entry line must be one line of 1-140 characters")
+
 
 def main() -> int:
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
